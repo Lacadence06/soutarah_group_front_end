@@ -1,0 +1,61 @@
+<div class="space-y-6">
+  <!-- Section Navigation -->
+  <div class="bg-white rounded-lg shadow-sm p-4">
+    <nav class="flex flex-wrap gap-2">
+      <button
+        (click)="setActiveSection('vehicles')"
+        [class.bg-primary-500]="activeSection() === 'vehicles'"
+        [class.text-white]="activeSection() === 'vehicles'"
+        [class.text-gray-700]="activeSection() !== 'vehicles'"
+        class="px-4 py-2 rounded-lg font-medium transition-colors hover:bg-primary-100"
+      >
+        Liste des Véhicules
+      </button>
+      <button
+        (click)="setActiveSection('revenue')"
+        [class.bg-primary-500]="activeSection() === 'revenue'"
+        [class.text-white]="activeSection() === 'revenue'"
+        [class.text-gray-700]="activeSection() !== 'revenue'"
+        class="px-4 py-2 rounded-lg font-medium transition-colors hover:bg-primary-100"
+      >
+        Chiffres d'Affaires
+      </button>
+      <button
+        (click)="setActiveSection('reservations')"
+        [class.bg-primary-500]="activeSection() === 'reservations'"
+        [class.text-white]="activeSection() === 'reservations'"
+        [class.text-gray-700]="activeSection() !== 'reservations'"
+        class="px-4 py-2 rounded-lg font-medium transition-colors hover:bg-primary-100"
+      >
+        Demandes de Réservation
+      </button>
+      <button
+        (click)="setActiveSection('ratios')"
+        [class.bg-primary-500]="activeSection() === 'ratios'"
+        [class.text-white]="activeSection() === 'ratios'"
+        [class.text-gray-700]="activeSection() !== 'ratios'"
+        class="px-4 py-2 rounded-lg font-medium transition-colors hover:bg-primary-100"
+      >
+        Évaluation et Ratios
+      </button>
+    </nav>
+  </div>
+
+  <!-- Active Section Content -->
+  <div class="animate-fade-in">
+    @switch (activeSection()) {
+      @case ('vehicles') {
+        <app-vehicle-list />
+      }
+      @case ('revenue') {
+        <app-revenue-analytics />
+      }
+      @case ('reservations') {
+        <app-reservation-management />
+      }
+      @case ('ratios') {
+        <app-evaluation-ratios />
+      }
+    }
+  </div>
+</div>

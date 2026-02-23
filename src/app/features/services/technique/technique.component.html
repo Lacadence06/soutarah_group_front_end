@@ -1,0 +1,130 @@
+<!-- Hero Section -->
+<section class="gradient-hero py-20">
+  <div class="container">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+        Services Techniques
+      </h1>
+      <p class="text-xl text-white/80">
+        Expertise technique et maintenance professionnelle
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Description Globale -->
+<section class="section-padding bg-white">
+  <div class="container">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-secondary-500 mb-6 text-center">Notre Expertise</h2>
+      <p class="text-lg text-gray-600 mb-8 text-center">
+        SOUTARAH GROUP se spécialise dans l'installation et la maintenance d'appareils électriques 
+        domestiques et industriels. Nous proposons trois types de maintenance :
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div *ngFor="let type of typesMaintenance" 
+             class="bg-primary-50 rounded-lg p-6 text-center">
+          <h3 class="text-xl font-semibold text-secondary-500">{{ type }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Maintenance d'équipements de froid et chaud -->
+<section class="section-padding bg-gray-50">
+  <div class="container">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-secondary-500 mb-6">1. Maintenance d'équipements de froid et chaud</h2>
+      <p class="text-lg text-gray-600 mb-6">
+        Nous intervenons sur tous types d'équipements (basse, moyenne, haute tension) avec nos trois types 
+        de maintenance pour prolonger la durée de vie de vos équipements et réduire les coûts à long terme.
+      </p>
+      <div class="bg-white rounded-lg p-6 shadow-md">
+        <h3 class="text-xl font-semibold text-secondary-500 mb-4">Avantages</h3>
+        <ul class="space-y-2 text-gray-600">
+          <li class="flex items-start gap-2">
+            <svg class="w-5 h-5 text-primary-600 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Prolongation de la durée de vie des équipements
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-5 h-5 text-primary-600 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Réduction des coûts à long terme
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Installation d'appareils électriques -->
+<section class="section-padding bg-white">
+  <div class="container">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-secondary-500 mb-6">2. Installation d'appareils électriques</h2>
+      <p class="text-lg text-gray-600">
+        Services adaptés basse, moyenne, haute tension pour particuliers et entreprises. 
+        Nous garantissons une installation professionnelle et conforme aux normes de sécurité.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Entretien d'espaces verts -->
+<section class="section-padding bg-gray-50">
+  <div class="container">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-secondary-500 mb-6">3. Entretien d'espaces verts</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-lg p-6 shadow-md">
+          <h3 class="text-xl font-semibold text-secondary-500 mb-4">Services</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>• Tonte et élagage</li>
+            <li>• Désherbage</li>
+            <li>• Entretien plantes et arbres</li>
+            <li>• Entretien installations (allées, fontaines)</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg p-6 shadow-md">
+          <h3 class="text-xl font-semibold text-secondary-500 mb-4">Bénéfices</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>• Préservation esthétique</li>
+            <li>• Maintien de la biodiversité</li>
+            <li>• Espaces agréables et fonctionnels</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Entretien de locaux -->
+<section class="section-padding bg-white">
+  <div class="container">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-secondary-500 mb-6">4. Entretien de locaux</h2>
+      <p class="text-lg text-gray-600 mb-6">
+        Nous assurons un entretien complet de vos locaux pour maintenir un environnement agréable et fonctionnel.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-primary-50 rounded-lg p-6 text-center">
+          <h3 class="font-semibold text-secondary-500 mb-2">Nettoyage</h3>
+          <p class="text-gray-600 text-sm">Sols, surfaces, fenêtres</p>
+        </div>
+        <div class="bg-primary-50 rounded-lg p-6 text-center">
+          <h3 class="font-semibold text-secondary-500 mb-2">Gestion déchets</h3>
+          <p class="text-gray-600 text-sm">Tri et évacuation</p>
+        </div>
+        <div class="bg-primary-50 rounded-lg p-6 text-center">
+          <h3 class="font-semibold text-secondary-500 mb-2">Environnement</h3>
+          <p class="text-gray-600 text-sm">Agréable et fonctionnel</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

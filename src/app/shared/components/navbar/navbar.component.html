@@ -1,0 +1,145 @@
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+     [class.bg-white]="isScrolled"
+     [class.shadow-md]="isScrolled"
+     [class.bg-transparent]="!isScrolled">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a routerLink="/" class="flex items-center space-x-2">
+        <div class="text-2xl font-bold"
+             [class.text-primary-500]="isScrolled"
+             [class.text-white]="!isScrolled">
+          SOUTARAH GROUP
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden lg:flex items-center space-x-8">
+        <a routerLink="/" 
+           routerLinkActive="text-primary-500 font-semibold"
+           [routerLinkActiveOptions]="{exact: true}"
+           class="transition-colors duration-200"
+           [class.text-secondary-500]="isScrolled"
+           [class.text-white]="!isScrolled">
+          Accueil
+        </a>
+        
+        <a routerLink="/a-propos"
+           routerLinkActive="text-primary-500 font-semibold"
+           class="transition-colors duration-200"
+           [class.text-secondary-500]="isScrolled"
+           [class.text-white]="!isScrolled">
+          À propos de nous
+        </a>
+
+        <!-- Services Dropdown -->
+        <div class="relative" (mouseenter)="isServicesDropdownOpen = true" (mouseleave)="isServicesDropdownOpen = false">
+          <button class="flex items-center space-x-1 transition-colors duration-200"
+                  [class.text-secondary-500]="isScrolled"
+                  [class.text-white]="!isScrolled">
+            <span>Services</span>
+            <svg class="w-4 h-4 transition-transform duration-200" 
+                 [class.rotate-180]="isServicesDropdownOpen"
+                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          
+          <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl py-2 transition-all duration-300"
+               [class.opacity-0]="!isServicesDropdownOpen"
+               [class.invisible]="!isServicesDropdownOpen"
+               [class.opacity-100]="isServicesDropdownOpen"
+               [class.visible]="isServicesDropdownOpen">
+            <a *ngFor="let service of services" 
+               [routerLink]="service.route"
+               class="block px-4 py-2 text-secondary-500 hover:bg-primary-50 hover:text-primary-600 transition-colors duration-200">
+              {{ service.name }}
+            </a>
+          </div>
+        </div>
+
+        <a routerLink="/contact"
+           routerLinkActive="text-primary-500 font-semibold"
+           class="transition-colors duration-200"
+           [class.text-secondary-500]="isScrolled"
+           [class.text-white]="!isScrolled">
+          Contactez-nous
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="lg:hidden p-2"
+              (click)="toggleMobileMenu()"
+              [class.text-secondary-500]="isScrolled"
+              [class.text-white]="!isScrolled">
+        <svg *ngIf="!isMobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg *ngIf="isMobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="lg:hidden transition-all duration-300 overflow-hidden"
+         [class.max-h-0]="!isMobileMenuOpen"
+         [class.max-h-screen]="isMobileMenuOpen"
+         [class.bg-white]="isScrolled || isMobileMenuOpen"
+         [class.bg-transparent]="!isScrolled && !isMobileMenuOpen">
+      <div class="py-4 space-y-4">
+        <a routerLink="/" 
+           routerLinkActive="text-primary-500 font-semibold"
+           [routerLinkActiveOptions]="{exact: true}"
+           class="block py-2 transition-colors duration-200"
+           [class.text-secondary-500]="isScrolled || isMobileMenuOpen"
+           [class.text-white]="!isScrolled && !isMobileMenuOpen">
+          Accueil
+        </a>
+        
+        <a routerLink="/a-propos"
+           routerLinkActive="text-primary-500 font-semibold"
+           class="block py-2 transition-colors duration-200"
+           [class.text-secondary-500]="isScrolled || isMobileMenuOpen"
+           [class.text-white]="!isScrolled && !isMobileMenuOpen">
+          À propos de nous
+        </a>
+
+        <!-- Mobile Services Dropdown -->
+        <div>
+          <button class="flex items-center justify-between w-full py-2 transition-colors duration-200"
+                  (click)="toggleServicesDropdown()"
+                  [class.text-secondary-500]="isScrolled || isMobileMenuOpen"
+                  [class.text-white]="!isScrolled && !isMobileMenuOpen">
+            <span>Services</span>
+            <svg class="w-4 h-4 transition-transform duration-200" 
+                 [class.rotate-180]="isServicesDropdownOpen"
+                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          
+          <div class="pl-4 mt-2 space-y-2 transition-all duration-300 overflow-hidden"
+               [class.max-h-0]="!isServicesDropdownOpen"
+               [class.max-h-96]="isServicesDropdownOpen">
+            <a *ngFor="let service of services" 
+               [routerLink]="service.route"
+               class="block py-2 transition-colors duration-200"
+               [class.text-secondary-500]="isScrolled || isMobileMenuOpen"
+               [class.text-white]="!isScrolled && !isMobileMenuOpen">
+              {{ service.name }}
+            </a>
+          </div>
+        </div>
+
+        <a routerLink="/contact"
+           routerLinkActive="text-primary-500 font-semibold"
+           class="block py-2 transition-colors duration-200"
+           [class.text-secondary-500]="isScrolled || isMobileMenuOpen"
+           [class.text-white]="!isScrolled && !isMobileMenuOpen">
+          Contactez-nous
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

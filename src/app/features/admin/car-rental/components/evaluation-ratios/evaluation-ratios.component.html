@@ -1,0 +1,107 @@
+<div class="space-y-6">
+  <!-- Header -->
+  <h2 class="text-2xl font-bold text-gray-900">Évaluation et Ratios</h2>
+
+  @if (isLoading()) {
+    <div class="text-center py-12">
+      <div class="spinner mx-auto mb-4"></div>
+      <p class="text-gray-500">Chargement des statistiques...</p>
+    </div>
+  } @else if (ratios()) {
+    <!-- Key Metrics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-sm font-medium text-gray-500 mb-2">Taux d'Approbation</h3>
+        <p class="text-3xl font-bold text-primary-600">{{ ratios()!.approvalRate | number:'1.1-1' }}%</p>
+        <p class="text-xs text-gray-500 mt-1">Demandes approuvées</p>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-sm font-medium text-gray-500 mb-2">Taux de Refus</h3>
+        <p class="text-3xl font-bold text-red-600">{{ ratios()!.rejectionRate | number:'1.1-1' }}%</p>
+        <p class="text-xs text-gray-500 mt-1">Demandes refusées</p>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-sm font-medium text-gray-500 mb-2">Taux de Conversion</h3>
+        <p class="text-3xl font-bold text-green-600">{{ ratios()!.conversionRate | number:'1.1-1' }}%</p>
+        <p class="text-xs text-gray-500 mt-1">Conversion global</p>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-sm font-medium text-gray-500 mb-2">Temps Moyen de Traitement</h3>
+        <p class="text-3xl font-bold text-blue-600">{{ ratios()!.averageProcessingTime | number:'1.1-1' }}h</p>
+        <p class="text-xs text-gray-500 mt-1">Heures</p>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Approval Rate by Service -->
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Taux d'Approbation par Service</h3>
+        <div class="space-y-4">
+          @for (service of ratios()!.approvalRateByService; track service.serviceType) {
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-sm font-medium text-gray-700">
+                  {{ service.serviceType === 'with_driver' ? 'Avec Chauffeur' : 'Sans Chauffeur' }}
+                </span>
+                <span class="text-sm text-gray-500">{{ service.totalRequests }} demandes</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div
+                  class="bg-primary-600 h-2.5 rounded-full"
+                  [style.width.%]="service.approvalRate"
+                ></div>
+              </div>
+              <div class="flex justify-between text-xs text-gray-500 mt-1">
+                <span>Approuvé: {{ service.approvalRate | number:'1.1-1' }}%</span>
+                <span>Refusé: {{ service.rejectionRate | number:'1.1-1' }}%</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Conversion by Service -->
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Taux de Conversion par Service</h3>
+        <div class="space-y-4">
+          @for (service of ratios()!.conversionByService; track service.serviceType) {
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-sm font-medium text-gray-700">
+                  {{ service.serviceType === 'with_driver' ? 'Avec Chauffeur' : 'Sans Chauffeur' }}
+                </span>
+                <span class="text-sm text-gray-500">{{ service.totalRequests }} demandes</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div
+                  class="bg-green-600 h-2.5 rounded-full"
+                  [style.width.%]="service.conversionRate"
+                ></div>
+              </div>
+              <div class="flex justify-between text-xs text-gray-500 mt-1">
+                <span>Conversion: {{ service.conversionRate | number:'1.1-1' }}%</span>
+                <span>Approuvées: {{ service.approvedRequests }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Charts Placeholder -->
+    <div class="bg-white rounded-lg shadow-sm p-6">
+      <h3 class="text-lg font-semibold text-gray-900 mb-4">Graphiques Circulaires et Barres Empilées</h3>
+      <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+        <p class="text-gray-500 text-sm">Graphiques interactifs (Chart.js à intégrer)</p>
+      </div>
+    </div>
+  } @else {
+    <div class="text-center py-12">
+      <p class="text-gray-500">Aucune donnée disponible</p>
+    </div>
+  }
+</div>

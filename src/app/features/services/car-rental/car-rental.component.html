@@ -1,0 +1,294 @@
+<!-- Hero Section -->
+<section class="gradient-hero py-20">
+  <div class="container">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+        SOUTARAH GROUP - Location de Véhicules
+      </h1>
+      <p class="text-xl text-white/80">
+        Transformer chaque trajet en expérience agréable
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Flotte de Véhicules -->
+<section class="section-padding bg-white">
+  <div class="container">
+    <!-- Alert for unavailable vehicles -->
+    @if (hasUnavailableVehicles) {
+      <div class="mb-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg">
+        <div class="flex">
+          <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <div class="ml-3">
+            <p class="text-sm text-yellow-700">
+              <strong>Information :</strong> Les véhicules avec bouton grisé sont déjà réservés ou en location.
+            </p>
+          </div>
+        </div>
+      </div>
+    }
+    
+    <h2 class="text-3xl font-bold text-secondary-500 mb-8 text-center">Notre Flotte de Véhicules</h2>
+    
+    <!-- Filtres par Catégorie -->
+    <div class="flex flex-wrap justify-center gap-4 mb-12">
+      <button 
+        (click)="selectCategory('all')"
+        [class.bg-primary-500]="selectedCategory === 'all'"
+        [class.text-white]="selectedCategory === 'all'"
+        [class.bg-gray-100]="selectedCategory !== 'all'"
+        [class.text-secondary-500]="selectedCategory !== 'all'"
+        class="px-6 py-3 rounded-lg font-semibold transition-colors duration-200">
+        Tous
+      </button>
+      <button 
+        *ngFor="let category of categories"
+        (click)="selectCategory(category.id)"
+        [class.bg-primary-500]="selectedCategory === category.id"
+        [class.text-white]="selectedCategory === category.id"
+        [class.bg-gray-100]="selectedCategory !== category.id"
+        [class.text-secondary-500]="selectedCategory !== category.id"
+        class="px-6 py-3 rounded-lg font-semibold transition-colors duration-200">
+        {{ category.name }} ({{ category.count }})
+      </button>
+    </div>
+
+    <!-- Liste des Véhicules -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let vehicle of filteredVehicles" 
+           class="bg-white rounded-xl shadow-md p-6 border border-gray-100 card-hover"
+           [class.opacity-75]="!isVehicleAvailable(vehicle)">
+        <div class="aspect-video bg-gray-100 rounded-lg mb-4 flex items-center justify-center relative">
+          <!-- Status Badge -->
+          @if (!isVehicleAvailable(vehicle)) {
+            <div class="absolute top-2 right-2 bg-red-500 text-white text-xs font-semibold px-3 py-1 rounded-full">
+              Non disponible
+            </div>
+          }
+          <svg class="w-16 h-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-secondary-500 mb-3">{{ vehicle.name }}</h3>
+        <div class="space-y-2 mb-4 text-sm text-gray-600">
+          <p><strong>Capacité:</strong> {{ vehicle.capacity }}</p>
+          <p><strong>Carburant:</strong> {{ vehicle.fuel }}</p>
+          <p><strong>Transmission:</strong> {{ vehicle.transmission }}</p>
+          <p *ngIf="vehicle.insured" class="text-primary-600 font-semibold">✓ Assurée</p>
+        </div>
+        <button 
+          (click)="openReservationModal(vehicle)"
+          [disabled]="!isVehicleAvailable(vehicle)"
+          class="w-full btn-primary transition-all duration-200"
+          [class.opacity-50]="!isVehicleAvailable(vehicle)"
+          [class.cursor-not-allowed]="!isVehicleAvailable(vehicle)"
+          [class.bg-gray-400]="!isVehicleAvailable(vehicle)"
+          [class.hover:bg-gray-400]="!isVehicleAvailable(vehicle)">
+          @if (isVehicleAvailable(vehicle)) {
+            Réserver
+          } @else {
+            Non disponible
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Chauffeurs -->
+<section class="section-padding bg-gray-50">
+  <div class="container">
+    <h2 class="text-3xl font-bold text-secondary-500 mb-12 text-center">Nos Services Chauffeurs</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      <div class="text-center">
+        <div class="text-4xl font-bold text-primary-600 mb-2">+5</div>
+        <p class="text-gray-600">Formations reçues par an</p>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-bold text-primary-600 mb-2">+8</div>
+        <p class="text-gray-600">Ans d'ancienneté en conduite</p>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-bold text-primary-600 mb-2">+15</div>
+        <p class="text-gray-600">Professionnels expérimentés</p>
+      </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-lg p-6 shadow-md">
+          <h3 class="text-xl font-semibold text-secondary-500 mb-3">Partenariat Auto-école NORD-SUD</h3>
+          <p class="text-gray-600">Formation continue et certification de nos chauffeurs.</p>
+        </div>
+        <div class="bg-white rounded-lg p-6 shadow-md">
+          <h3 class="text-xl font-semibold text-secondary-500 mb-3">Examens Médicaux Réguliers</h3>
+          <p class="text-gray-600">Contrôles de santé réguliers pour garantir votre sécurité.</p>
+        </div>
+        <div class="bg-white rounded-lg p-6 shadow-md">
+          <h3 class="text-xl font-semibold text-secondary-500 mb-3">Chauffeurs Bilingues</h3>
+          <p class="text-gray-600">Communication facilitée dans plusieurs langues.</p>
+        </div>
+        <div class="bg-white rounded-lg p-6 shadow-md">
+          <h3 class="text-xl font-semibold text-secondary-500 mb-3">Recyclages Réguliers</h3>
+          <p class="text-gray-600">Formation continue pour maintenir l'excellence du service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pourquoi louer chez SOUTARAH GROUP -->
+<section class="section-padding bg-white">
+  <div class="container">
+    <h2 class="text-3xl font-bold text-secondary-500 mb-12 text-center">
+      Pourquoi louer chez SOUTARAH GROUP ?
+    </h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div *ngFor="let advantage of advantages" 
+           class="bg-primary-50 rounded-lg p-6 text-center">
+        <div class="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <p class="font-semibold text-secondary-500">{{ advantage }}</p>
+      </div>
+    </div>
+
+    <div class="mt-12 max-w-3xl mx-auto text-center">
+      <div class="bg-primary-100 rounded-lg p-8">
+        <h3 class="text-2xl font-bold text-secondary-500 mb-4">Points Clés</h3>
+        <ul class="text-left space-y-2 text-gray-700">
+          <li class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Flotte de +25 véhicules
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Maintenance intégrée
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Expansion vers véhicules hybrides/électriques
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal de Réservation -->
+<div *ngIf="showReservationModal && selectedVehicle" 
+     class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto"
+     (click)="closeReservationModal()">
+  <div class="bg-white rounded-lg max-w-lg w-full p-6 my-8" (click)="$event.stopPropagation()">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-2xl font-bold text-secondary-500">Réservation</h3>
+      <button (click)="closeReservationModal()" class="text-gray-400 hover:text-gray-600" type="button">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div *ngIf="reservationSuccess" class="mb-4 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm">
+      ✓ Réservation enregistrée avec succès !
+    </div>
+    <div *ngIf="reservationError" class="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+      {{ reservationError }}
+    </div>
+
+    <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()" *ngIf="!reservationSuccess">
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Modèle du Véhicule</label>
+          <input type="text" formControlName="modeleVehicule" class="input bg-gray-100 cursor-not-allowed w-full" readonly />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Nom et Prénoms <span class="text-red-500">*</span></label>
+          <input type="text" formControlName="nomPrenoms" class="input w-full" placeholder="Jean Dupont"
+                 [class.border-red-500]="hasError('nomPrenoms', 'required') || hasError('nomPrenoms', 'minlength')" />
+          <p *ngIf="hasError('nomPrenoms', 'required')" class="mt-1 text-sm text-red-600">Le nom est requis</p>
+          <p *ngIf="hasError('nomPrenoms', 'minlength')" class="mt-1 text-sm text-red-600">Le nom doit contenir au moins 3 caractères</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Contact 1 <span class="text-red-500">*</span></label>
+          <input type="tel" formControlName="contact1" class="input w-full" placeholder="+226 XX XX XX XX"
+                 [class.border-red-500]="hasError('contact1', 'required') || hasError('contact1', 'invalidPhone')" />
+          <p *ngIf="hasError('contact1', 'required')" class="mt-1 text-sm text-red-600">Le contact est requis</p>
+          <p *ngIf="hasError('contact1', 'invalidPhone')" class="mt-1 text-sm text-red-600">Format de téléphone invalide</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Contact 2 (optionnel)</label>
+          <input type="tel" formControlName="contact2" class="input w-full" placeholder="+226 XX XX XX XX"
+                 [class.border-red-500]="hasError('contact2', 'invalidPhone')" />
+          <p *ngIf="hasError('contact2', 'invalidPhone')" class="mt-1 text-sm text-red-600">Format de téléphone invalide</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Email <span class="text-red-500">*</span></label>
+          <input type="email" formControlName="email" class="input w-full" placeholder="jean.dupont@example.com"
+                 [class.border-red-500]="hasError('email', 'required') || hasError('email', 'email')" />
+          <p *ngIf="hasError('email', 'required')" class="mt-1 text-sm text-red-600">L'email est requis</p>
+          <p *ngIf="hasError('email', 'email')" class="mt-1 text-sm text-red-600">Format d'email invalide</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Date de Début <span class="text-red-500">*</span></label>
+            <input type="date" formControlName="dateDebut" [min]="minDate" class="input w-full"
+                   [class.border-red-500]="hasError('dateDebut', 'required') || reservationForm.hasError('invalidDateRange')" />
+            <p *ngIf="hasError('dateDebut', 'required')" class="mt-1 text-sm text-red-600">La date de début est requise</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Date de Fin <span class="text-red-500">*</span></label>
+            <input type="date" formControlName="dateFin" [min]="minEndDate" class="input w-full"
+                   [class.border-red-500]="hasError('dateFin', 'required') || reservationForm.hasError('invalidDateRange')" />
+            <p *ngIf="hasError('dateFin', 'required')" class="mt-1 text-sm text-red-600">La date de fin est requise</p>
+            <p *ngIf="reservationForm.hasError('invalidDateRange') && reservationForm.get('dateFin')?.touched" class="mt-1 text-sm text-red-600">La date de fin doit être après la date de début</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Avec Chauffeur <span class="text-red-500">*</span></label>
+          <div class="flex gap-4">
+            <label class="flex items-center">
+              <input type="radio" formControlName="avecChauffeur" [value]="true" class="mr-2" />
+              <span>Oui</span>
+            </label>
+            <label class="flex items-center">
+              <input type="radio" formControlName="avecChauffeur" [value]="false" class="mr-2" />
+              <span>Non</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-4 mt-6">
+        <button type="button" (click)="closeReservationModal()" class="flex-1 btn-outline">
+          Annuler
+        </button>
+        <button type="submit" class="flex-1 btn-primary" [disabled]="reservationForm.invalid">
+          Confirmer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

@@ -1,0 +1,356 @@
+<div class="space-y-6">
+  <!-- Header -->
+  <div class="flex justify-between items-center">
+    <h2 class="text-2xl font-bold text-gray-900">Gestion des Véhicules</h2>
+    <button (click)="openAddModal()" class="btn-primary">
+      <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Ajouter un véhicule
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  @if (isLoading()) {
+    <div class="flex justify-center items-center py-12">
+      <div class="spinner"></div>
+      <span class="ml-3 text-gray-600">Chargement...</span>
+    </div>
+  } @else if (vehicles().length === 0) {
+    <div class="bg-white rounded-lg shadow-sm p-12 text-center">
+      <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+      </svg>
+      <h3 class="mt-2 text-sm font-medium text-gray-900">Aucun véhicule</h3>
+      <p class="mt-1 text-sm text-gray-500">Commencez par ajouter un véhicule.</p>
+      <div class="mt-6">
+        <button (click)="openAddModal()" class="btn-primary">
+          <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Ajouter un véhicule
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+      <div class="table-responsive">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Modèle</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Immatriculation</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Catégorie</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tarif/jour</th>
+              <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            @for (vehicle of vehicles(); track vehicle.id) {
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm font-medium text-gray-900">{{ vehicle.model }}</div>
+                  <div class="text-sm text-gray-500">{{ vehicle.capacity }} places</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">{{ vehicle.licensePlate }}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">{{ vehicle.category }}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span [class]="'badge ' + getStatusBadgeClass(vehicle.status)">
+                    {{ getStatusText(vehicle.status) }}
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">{{ vehicle.dailyRate }} FCFA</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-center">
+                  <div class="flex items-center justify-center gap-2">
+                    <button
+                      (click)="openInfoModal(vehicle)"
+                      class="btn-ghost text-xs py-1 px-3"
+                      title="Voir les détails"
+                    >
+                      <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                    </button>
+                    <button
+                      (click)="deleteVehicle(vehicle)"
+                      class="delete-btn"
+                      title="Supprimer"
+                    >
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Add Vehicle Modal -->
+@if (showAddModal()) {
+  <div class="modal-overlay" (click)="closeAddModal()">
+    <div class="modal-content p-6" (click)="$event.stopPropagation()">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold text-gray-900">Ajouter un véhicule</h3>
+        <button (click)="closeAddModal()" class="text-gray-400 hover:text-gray-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form [formGroup]="vehicleForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <!-- Model -->
+          <div class="col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Modèle <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              formControlName="model"
+              class="input w-full"
+              placeholder="Ex: Toyota Corolla"
+              [class.border-red-500]="hasError('model', 'required') || hasError('model', 'minlength')"
+            />
+            @if (hasError('model', 'required')) {
+              <p class="mt-1 text-sm text-red-600">Le modèle est requis</p>
+            }
+            @if (hasError('model', 'minlength')) {
+              <p class="mt-1 text-sm text-red-600">Min. 3 caractères</p>
+            }
+          </div>
+
+          <!-- License Plate -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Immatriculation <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              formControlName="licensePlate"
+              class="input w-full"
+              placeholder="BF-1234-AB"
+              [class.border-red-500]="hasError('licensePlate', 'required') || hasError('licensePlate', 'pattern')"
+            />
+            @if (hasError('licensePlate', 'required')) {
+              <p class="mt-1 text-sm text-red-600">L'immatriculation est requise</p>
+            }
+            @if (hasError('licensePlate', 'pattern')) {
+              <p class="mt-1 text-sm text-red-600">Format: BF-1234-AB</p>
+            }
+          </div>
+
+          <!-- Category -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Catégorie <span class="text-red-500">*</span>
+            </label>
+            <select formControlName="category" class="input w-full">
+              <option value="">Sélectionner...</option>
+              @for (cat of CATEGORIES; track cat.value) {
+                <option [value]="cat.value">{{ cat.label }}</option>
+              }
+            </select>
+            @if (hasError('category', 'required')) {
+              <p class="mt-1 text-sm text-red-600">La catégorie est requise</p>
+            }
+          </div>
+
+          <!-- Capacity -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Capacité <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="number"
+              formControlName="capacity"
+              class="input w-full"
+              min="1"
+              max="50"
+            />
+          </div>
+
+          <!-- Fuel Type -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Carburant <span class="text-red-500">*</span>
+            </label>
+            <select formControlName="fuelType" class="input w-full">
+              @for (fuel of FUEL_TYPES; track fuel.value) {
+                <option [value]="fuel.value">{{ fuel.label }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Transmission -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Transmission <span class="text-red-500">*</span>
+            </label>
+            <select formControlName="transmission" class="input w-full">
+              @for (trans of TRANSMISSIONS; track trans.value) {
+                <option [value]="trans.value">{{ trans.label }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Daily Rate -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Tarif journalier (FCFA) <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="number"
+              formControlName="dailyRate"
+              class="input w-full"
+              min="0"
+              step="1000"
+            />
+          </div>
+
+          <!-- Driver Rate -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Tarif chauffeur (FCFA)
+            </label>
+            <input
+              type="number"
+              formControlName="driverRate"
+              class="input w-full"
+              min="0"
+              step="1000"
+            />
+          </div>
+
+          <!-- Description -->
+          <div class="col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Description
+            </label>
+            <textarea
+              formControlName="description"
+              class="input w-full"
+              rows="3"
+              placeholder="Description du véhicule..."
+            ></textarea>
+          </div>
+
+          <!-- Insured -->
+          <div class="col-span-2">
+            <label class="flex items-center">
+              <input type="checkbox" formControlName="insured" class="mr-2" />
+              <span class="text-sm text-gray-700">Véhicule assuré</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex gap-4 mt-6">
+          <button type="button" (click)="closeAddModal()" class="flex-1 btn-outline">Annuler</button>
+          <button type="submit" class="flex-1 btn-primary" [disabled]="vehicleForm.invalid">Ajouter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Vehicle Info Modal -->
+@if (showInfoModal() && selectedVehicle()) {
+  <div class="modal-overlay" (click)="closeInfoModal()">
+    <div class="modal-content p-6" (click)="$event.stopPropagation()">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold text-gray-900">Détails du véhicule</h3>
+        <button (click)="closeInfoModal()" class="text-gray-400 hover:text-gray-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Basic Info -->
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <p class="text-gray-500">Modèle</p>
+            <p class="font-medium">{{ selectedVehicle()!.model }}</p>
+          </div>
+          <div>
+            <p class="text-gray-500">Immatriculation</p>
+            <p class="font-medium">{{ selectedVehicle()!.licensePlate }}</p>
+          </div>
+          <div>
+            <p class="text-gray-500">Catégorie</p>
+            <p class="font-medium">{{ selectedVehicle()!.category }}</p>
+          </div>
+          <div>
+            <p class="text-gray-500">Capacité</p>
+            <p class="font-medium">{{ selectedVehicle()!.capacity }} places</p>
+          </div>
+          <div>
+            <p class="text-gray-500">Carburant</p>
+            <p class="font-medium">{{ selectedVehicle()!.fuelType }}</p>
+          </div>
+          <div>
+            <p class="text-gray-500">Transmission</p>
+            <p class="font-medium">{{ selectedVehicle()!.transmission }}</p>
+          </div>
+          <div>
+            <p class="text-gray-500">Tarif journalier</p>
+            <p class="font-medium">{{ selectedVehicle()!.dailyRate }} FCFA</p>
+          </div>
+          <div>
+            <p class="text-gray-500">Tarif chauffeur</p>
+            <p class="font-medium">{{ selectedVehicle()!.driverRate || 0 }} FCFA</p>
+          </div>
+          <div class="col-span-2">
+            <p class="text-gray-500">Statut</p>
+            <span [class]="'badge ' + getStatusBadgeClass(selectedVehicle()!.status)">
+              {{ getStatusText(selectedVehicle()!.status) }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Reservation Info -->
+        @if (hasReservation(selectedVehicle()!)) {
+          <div class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <h4 class="font-semibold text-blue-900 mb-2">📋 Réservation en cours</h4>
+            <div class="text-sm space-y-1">
+              <p><strong>Client:</strong> {{ getVehicleReservation(selectedVehicle()!)?.nomPrenoms }}</p>
+              <p><strong>Contact:</strong> {{ getVehicleReservation(selectedVehicle()!)?.contact1 }}</p>
+              <p><strong>Du:</strong> {{ formatDate(getVehicleReservation(selectedVehicle()!)!.dateDebut) }}</p>
+              <p><strong>Au:</strong> {{ formatDate(getVehicleReservation(selectedVehicle()!)!.dateFin) }}</p>
+              <p><strong>Avec chauffeur:</strong> {{ getVehicleReservation(selectedVehicle()!)?.avecChauffeur ? 'Oui' : 'Non' }}</p>
+            </div>
+          </div>
+        } @else {
+          <div class="mt-4 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <p class="text-green-800 text-sm">✅ Aucune réservation en cours pour ce véhicule</p>
+          </div>
+        }
+
+        @if (selectedVehicle()!.description) {
+          <div>
+            <p class="text-gray-500 text-sm mb-1">Description</p>
+            <p class="text-sm">{{ selectedVehicle()!.description }}</p>
+          </div>
+        }
+      </div>
+
+      <div class="mt-6">
+        <button (click)="closeInfoModal()" class="btn-outline w-full">Fermer</button>
+      </div>
+    </div>
+  </div>
+}

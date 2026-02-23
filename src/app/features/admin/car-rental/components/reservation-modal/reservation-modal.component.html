@@ -1,0 +1,235 @@
+<!-- Modal Overlay -->
+<div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 animate-fade-in" (click)="onClose()">
+  <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale-in" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between z-10">
+      <h3 class="text-xl font-bold text-gray-900">Nouvelle Réservation</h3>
+      <button (click)="onClose()" class="text-gray-400 hover:text-gray-600 transition-colors" aria-label="Fermer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div class="p-6">
+      <!-- Error Message -->
+      @if (errorMessage()) {
+        <div class="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <!-- Availability Status -->
+      @if (isCheckingAvailability()) {
+        <div class="mb-4 bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-lg text-sm">
+          Vérification de la disponibilité...
+        </div>
+      } @else if (availabilityStatus()) {
+        @if (availabilityStatus()!.available) {
+          <div class="mb-4 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm">
+            ✓ Véhicule disponible sur cette période
+          </div>
+        } @else {
+          <div class="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+            ✗ {{ availabilityStatus()!.reason || 'Véhicule non disponible sur cette période' }}
+          </div>
+        }
+      }
+
+      <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        <!-- Vehicle Info (Disabled) -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Modèle du Véhicule</label>
+          <input
+            type="text"
+            formControlName="modeleVehicule"
+            class="input bg-gray-100 cursor-not-allowed"
+          />
+        </div>
+
+        <!-- Customer Name -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Nom et Prénoms <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            formControlName="nomPrenoms"
+            class="input"
+            [class.input-error]="hasError('nomPrenoms', 'required') || hasError('nomPrenoms', 'minlength')"
+            placeholder="Jean Dupont"
+          />
+          @if (hasError('nomPrenoms', 'required')) {
+            <p class="mt-1 text-sm text-red-600">Le nom est requis</p>
+          }
+          @if (hasError('nomPrenoms', 'minlength')) {
+            <p class="mt-1 text-sm text-red-600">Le nom doit contenir au moins 3 caractères</p>
+          }
+        </div>
+
+        <!-- Contact 1 -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Contact 1 <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="tel"
+            formControlName="contact1"
+            class="input"
+            [class.input-error]="hasError('contact1', 'required') || hasError('contact1', 'invalidPhone')"
+            placeholder="+226 XX XX XX XX"
+          />
+          @if (hasError('contact1', 'required')) {
+            <p class="mt-1 text-sm text-red-600">Le contact est requis</p>
+          }
+          @if (hasError('contact1', 'invalidPhone')) {
+            <p class="mt-1 text-sm text-red-600">Format de téléphone invalide</p>
+          }
+        </div>
+
+        <!-- Contact 2 (Optional) -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Contact 2 (Optionnel)</label>
+          <input
+            type="tel"
+            formControlName="contact2"
+            class="input"
+            [class.input-error]="hasError('contact2', 'invalidPhone')"
+            placeholder="+226 XX XX XX XX"
+          />
+          @if (hasError('contact2', 'invalidPhone')) {
+            <p class="mt-1 text-sm text-red-600">Format de téléphone invalide</p>
+          }
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Email <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="email"
+            formControlName="email"
+            class="input"
+            [class.input-error]="hasError('email', 'required') || hasError('email', 'email')"
+            placeholder="jean.dupont@example.com"
+          />
+          @if (hasError('email', 'required')) {
+            <p class="mt-1 text-sm text-red-600">L'email est requis</p>
+          }
+          @if (hasError('email', 'email')) {
+            <p class="mt-1 text-sm text-red-600">Format d'email invalide</p>
+          }
+        </div>
+
+        <!-- Date Range -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Date de Début <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="date"
+              formControlName="dateDebut"
+              [min]="minDate"
+              class="input"
+              [class.input-error]="hasError('dateDebut', 'required') || reservationForm.hasError('invalidDateRange')"
+            />
+            @if (hasError('dateDebut', 'required')) {
+              <p class="mt-1 text-sm text-red-600">La date de début est requise</p>
+            }
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Date de Fin <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="date"
+              formControlName="dateFin"
+              [min]="minEndDate()"
+              class="input"
+              [class.input-error]="hasError('dateFin', 'required') || reservationForm.hasError('invalidDateRange')"
+            />
+            @if (hasError('dateFin', 'required')) {
+              <p class="mt-1 text-sm text-red-600">La date de fin est requise</p>
+            }
+            @if (reservationForm.hasError('invalidDateRange')) {
+              <p class="mt-1 text-sm text-red-600">La date de fin doit être après la date de début</p>
+            }
+          </div>
+        </div>
+
+        @if (getNumberOfDays() > 0) {
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p class="text-sm text-blue-700">
+              <strong>Durée:</strong> {{ getNumberOfDays() }} jour(s)
+            </p>
+          </div>
+        }
+
+        <!-- With Driver -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Avec Chauffeur <span class="text-red-500">*</span>
+          </label>
+          <div class="flex gap-4">
+            <label class="flex items-center">
+              <input
+                type="radio"
+                formControlName="avecChauffeur"
+                [value]="true"
+                class="mr-2"
+              />
+              <span>Oui</span>
+            </label>
+            <label class="flex items-center">
+              <input
+                type="radio"
+                formControlName="avecChauffeur"
+                [value]="false"
+                class="mr-2"
+              />
+              <span>Non</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Total Cost -->
+        @if (totalCost() > 0) {
+          <div class="bg-primary-50 border border-primary-200 rounded-lg p-4">
+            <div class="flex justify-between items-center">
+              <span class="text-sm font-medium text-gray-700">Coût Total:</span>
+              <span class="text-2xl font-bold text-primary-600">{{ totalCost() | number }} FCFA</span>
+            </div>
+            <div class="mt-2 text-xs text-gray-600">
+              <p>{{ getNumberOfDays() }} jour(s) × {{ vehicle().dailyRate }} FCFA</p>
+              @if (reservationForm.get('avecChauffeur')?.value && vehicle().driverRate) {
+                <p>+ {{ getNumberOfDays() }} jour(s) × {{ vehicle().driverRate }} FCFA (chauffeur)</p>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Actions -->
+        <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+          <button type="button" (click)="onClose()" class="btn-ghost">
+            Annuler
+          </button>
+          <button
+            type="submit"
+            [disabled]="isLoading() || reservationForm.invalid || (availabilityStatus() && !availabilityStatus()!.available)"
+            class="btn-primary"
+          >
+            @if (isLoading()) {
+              <span class="spinner mr-2"></span>
+              <span>Création...</span>
+            } @else {
+              <span>Créer la Réservation</span>
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

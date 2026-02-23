@@ -1,0 +1,47 @@
+<!-- Hero Section -->
+<section class="gradient-hero py-20">
+  <div class="container">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+        Immobilier
+      </h1>
+      <p class="text-xl text-white/80">
+        Votre partenaire pour tous vos projets immobiliers
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Description -->
+<section class="section-padding bg-white">
+  <div class="container">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl font-bold text-secondary-500 mb-6">Nos Services Immobiliers</h2>
+      <p class="text-lg text-gray-600 mb-8">
+        SOUTARAH GROUP propose une large gamme de services immobiliers : vente de terrains, 
+        lotissement, rénovation de domicile, résidences meublées, location de bureaux et locaux.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section-padding bg-gray-50" *ngFor="let service of services; let i = index">
+  <div class="container">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-secondary-500 mb-8 text-center">{{ i + 1 }}. {{ service.title }}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div *ngFor="let avantage of service.avantages" 
+             class="bg-white rounded-lg shadow-md p-6 card-hover">
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-primary-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <p class="text-gray-700 font-medium">{{ avantage }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
